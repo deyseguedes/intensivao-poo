@@ -1,18 +1,17 @@
-?php
 class Usuario {
-    public $nome;
-    public $email;
-    public $senha;
 
-    public function setSenha($senha) {
-        $this->senha = $senha;
+    public $email;
+    private $senha;
+
+    public function __construct($email, $senha) {
+        $this->email = $email;
+        $this->senha = $senha; // ERRO: não está criptografando
     }
 
     public function login($senha) {
-        if ($this->senha == $senha) {
+        if($senha == $this->senha) { // ERRO GRAVE
             return true;
-        } else {
-            return false;
         }
+        return false;
     }
 }

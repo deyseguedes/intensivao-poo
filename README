@@ -1,0 +1,280 @@
+# 🚀 PROJETO: Sistema de Login com POO, CSV e Logs
+
+## 📌 Sobre o Projeto
+
+Este projeto simula um sistema real de autenticação de usuários utilizando:
+
+* Programação Orientada a Objetos (POO)
+* Leitura de arquivos CSV
+* Controle de sessão
+* Registro de logs
+* Tratamento de erros
+
+⚠️ **IMPORTANTE:**
+O sistema está propositalmente **quebrado e incompleto**.
+Sua missão é corrigir e evoluir o sistema até um nível profissional.
+
+---
+
+## 🎯 Objetivo
+
+Transformar um sistema inseguro e mal estruturado em um sistema:
+
+* ✅ Seguro
+* ✅ Organizado com POO
+* ✅ Com tratamento de erros
+* ✅ Com persistência em CSV
+* ✅ Com controle de acesso
+* ✅ Com registro de logs
+
+---
+
+## 🧠 Conceitos que você vai praticar
+
+* Classes e Objetos
+* Encapsulamento
+* Métodos
+* Sessões (`$_SESSION`)
+* Manipulação de arquivos (`fopen`, `fgetcsv`, `fputcsv`)
+* Segurança de senhas
+* Tratamento de exceções (`try/catch`)
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+/projeto
+ index.php
+ login.php
+ dashboard.php
+ Usuario.php
+ Log.php
+ usuarios.csv
+ log.csv
+```
+
+---
+
+# 🧩 MISSÕES
+
+---
+
+## 🧩 MISSÃO 1 — Corrigir Segurança de Senha
+
+### ❌ Problema:
+
+A senha está sendo comparada diretamente usando `==`.
+
+### 🎯 Sua missão:
+
+* Implementar:
+
+  * `password_hash`
+  * `password_verify`
+
+### 💡 Dicas:
+
+* Nunca armazene senha em texto puro
+* Existe uma função própria do PHP para criptografia
+* Outra função faz a verificação
+
+### 💬 Pergunta:
+
+> O que acontece se um banco de dados for vazado?
+
+---
+
+## 🧩 MISSÃO 2 — Corrigir o Sistema de Login
+
+### ❌ Problemas:
+
+* Usuário fixo
+* Sem validação
+* Sem tratamento de erro
+
+### 🎯 Sua missão:
+
+* Validar:
+
+  * Campos vazios
+* Buscar usuário no `usuarios.csv`
+* Criar fluxo real de autenticação
+
+### 💡 Dicas:
+
+* Use `fopen` e `fgetcsv`
+* Percorra linha por linha
+* Compare o email
+
+---
+
+## 🧩 MISSÃO 3 — Implementar Tratamento de Erros
+
+### ❌ Problema:
+
+O sistema quebra ou responde mal
+
+### 🎯 Sua missão:
+
+* Usar:
+
+  * `try`
+  * `catch`
+  * `throw`
+
+### 💡 Dicas:
+
+* Lance erros para:
+
+  * Campos vazios
+  * Usuário não encontrado
+  * Senha inválida
+
+### 💬 Reflexão:
+
+> Sistema bom não quebra, ele responde com inteligência.
+
+---
+
+## 🧩 MISSÃO 4 — Corrigir Sistema de Logs
+
+### ❌ Problema:
+
+O log está sobrescrevendo dados
+
+### 🎯 Sua missão:
+
+* Salvar logs sem apagar os anteriores
+* Registrar:
+
+  * Data/hora
+  * Tipo de ação
+  * Usuário
+
+### 💡 Dicas:
+
+* Use modo `"a"` no `fopen`
+* Use `fputcsv`
+
+---
+
+## 🧩 MISSÃO 5 — Proteger o Dashboard
+
+### ❌ Problema:
+
+Qualquer pessoa acessa o sistema
+
+### 🎯 Sua missão:
+
+* Bloquear acesso sem login
+
+### 💡 Dicas:
+
+* Use `session_start()`
+* Use `isset()`
+* Redirecione com `header()`
+
+---
+
+## 🧩 MISSÃO 6 — Melhorias de UX
+
+### 🎯 Sua missão:
+
+* Mostrar:
+
+  * Mensagem de erro estilizada
+  * Mensagem de sucesso
+
+### 💡 Dicas:
+
+* Use HTML + CSS simples
+* Pense na experiência do usuário
+
+---
+
+## 🧩 MISSÃO 7 (DESAFIO) — Logout
+
+### 🎯 Sua missão:
+
+* Criar funcionalidade de logout
+
+### 💡 Dicas:
+
+* `session_destroy()`
+
+---
+
+## 🧩 MISSÃO 8 (DESAFIO HARD)
+
+### 🎯 Sua missão:
+
+* Criar uma classe separada para:
+
+  * leitura de CSV
+* Criar método:
+
+  * `buscarUsuario($email)`
+
+---
+
+# 🧪 TESTES QUE SEU SISTEMA DEVE PASSAR
+
+✅ Login com sucesso
+❌ Login com senha errada
+❌ Login com usuário inexistente
+❌ Campos vazios
+🚫 Acesso direto ao dashboard
+📄 Registro correto no log
+
+---
+
+# 📊 CRITÉRIOS DE AVALIAÇÃO
+
+| Critério              | Pontos |
+| --------------------- | ------ |
+| Segurança de senha    | 2      |
+| Uso de POO            | 2      |
+| Tratamento de erros   | 2      |
+| Leitura de CSV        | 2      |
+| Log funcionando       | 1      |
+| Organização do código | 1      |
+
+---
+
+# 💣 ERROS COMUNS (EVITE!)
+
+* ❌ Comparar senha com `==`
+* ❌ Não validar entrada
+* ❌ Esquecer `session_start()`
+* ❌ Sobrescrever log
+* ❌ Misturar tudo no mesmo arquivo
+
+---
+
+# 💡 DICAS DE OURO
+
+* “Código organizado é mais importante que código rápido”
+* “Segurança não é opcional”
+* “Se está funcionando, mas está bagunçado… ainda está errado”
+
+---
+
+# 🚀 EXTRA (PARA QUEM TERMINAR RÁPIDO)
+
+* Criar cadastro de usuário (salvar no CSV)
+* Validar email
+* Melhorar layout
+* Criar níveis de acesso (admin/user)
+
+---
+
+# 🎯 DESAFIO FINAL
+
+Transforme esse projeto em algo que você colocaria no seu portfólio.
+
+---
+
+## 🧠 FRASE FINAL
+
+> “Quem domina isso aqui… não é mais iniciante.”
